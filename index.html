@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reynaldo &amp; Ana María — Nuestra Boda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --paper: #fffdf9;
+      --ink: #2c241e;
+      --muted: #6e5f53;
+      --gold: #b38b4d;
+      --gold-dark: #8c6832;
+      --border: #e6dccb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    /* PANTALLA INICIAL DEL SOBRE CERRADO CON SELLO R & A */
+    #sobre-pantalla {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #fffdf9 0%, #efe5d5 100%);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #sobre-pantalla.oculto {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .sobre-subtitulo {
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .sobre-btn {
+      position: relative;
+      width: min(340px, 88vw);
+      height: 225px;
+      background: var(--paper);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(44, 36, 30, 0.14);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sobre-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 46px rgba(44, 36, 30, 0.18);
+    }
+
+    .sobre-solapa {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 118px;
+      background: #f4ead8;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sello-ra {
+      position: relative;
+      z-index: 2;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #c69d5c, #8c6832);
+      color: #fffdf9;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(140, 104, 50, 0.35);
+      border: 2px solid #f7ebd7;
+    }
+
+    .sobre-aviso {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* INVITACIÓN COMPLETA */
+    #invitacion-contenido {
+      display: none;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    #invitacion-contenido.visible {
+      display: block;
+      animation: aparecerSuave 0.7s ease forwards;
+    }
+
+    @keyframes aparecerSuave {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .barra-superior {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn-secundario,
+    .btn-principal {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: 999px;
+      padding: 9px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secundario {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secundario:hover {
+      border-color: var(--gold);
+    }
+
+    .btn-principal {
+      background: var(--gold-dark);
+      color: #fff;
+      border: none;
+      width: 100%;
+      padding: 13px 20px;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .btn-principal:hover {
+      background: var(--gold);
+    }
+
+    .tarjeta {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(44, 36, 30, 0.06);
+      margin-bottom: 22px;
+    }
+
+    .etiqueta {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 6vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .frase-union {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--muted);
+      margin: 14px auto 22px;
+      max-width: 500px;
+    }
+
+    .datos-evento {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 10px;
+      margin: 20px 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .dato-item strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-dark);
+    }
+
+    .dato-item span {
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .lluvia-sobres {
+      background: #faf5eb;
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .rsvp-seccion {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 30px rgba(44, 36, 30, 0.06);
+    }
+
+    .rsvp-seccion h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .rsvp-descripcion {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .campo {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .campo label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .acciones-rsvp {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .estado-rsvp {
+      margin-top: 14px;
+      font-size: 0.86rem;
+      text-align: center;
+      color: var(--gold-dark);
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <section id="sobre-pantalla" aria-label="Sobre de invitación">
+    <p class="sobre-subtitulo">Nuestra Boda • 24 de Diciembre de 2026</p>
+    <button type="button" class="sobre-btn" id="btn-abrir-sobre" aria-label="Abrir invitación">
+      <span class="sobre-solapa" aria-hidden="true"></span>
+      <span class="sello-ra">R &amp; A</span>
+    </button>
+    <p class="sobre-aviso">Toca el sello <strong>R &amp; A</strong> para abrir la invitación y escuchar la música</p>
+  </section>
+
+  <main id="invitacion-contenido">
+    <div class="barra-superior">
+      <button type="button" class="btn-secundario" id="btn-volver-sobre">← Ver sobre R &amp; A</button>
+      <button type="button" class="btn-secundario" id="btn-musica">Pausar música</button>
+    </div>
+
+    <audio id="audio-boda" src="cancion.mp3" preload="auto" loop></audio>
+
+    <article class="tarjeta">
+      <p class="etiqueta">Con la bendición de Dios y de nuestras familias</p>
+      <h1>Reynaldo José Martínez Ocampo<br />&amp;<br />Ana María González Gadea</h1>
+      <p class="frase-union">“Dos vidas, un mismo camino y un amor que celebramos para siempre.”</p>
+
+      <div class="datos-evento">
+        <div class="dato-item">
+          <strong>Fecha y Hora</strong>
+          <span>24 de diciembre de 2026 • 6:00 PM</span>
+        </div>
+        <div class="dato-item">
+          <strong>Lugar</strong>
+          <span>Barrio San Judas, Colegio Los Quinchos — Managua, Nicaragua</span>
+        </div>
+      </div>
+
+      <div class="lluvia-sobres">
+        <strong>Muestras de cariño en lluvia de sobres</strong>
+        <p>Tu presencia es nuestro mayor regalo; si deseas obsequiarnos algo, será recibido con mucho cariño en lluvia de sobres.</p>
+      </div>
+    </article>
+
+    <section class="rsvp-seccion" aria-label="Confirmación de asistencia">
+      <h2>Confirmar Asistencia</h2>
+      <p class="rsvp-descripcion">Déjanos tu confirmación para acompañarnos en este día tan especial.</p>
+
+      <form id="form-rsvp">
+        <div class="campo">
+          <label for="nombre-invitado">Nombre completo</label>
+          <input type="text" id="nombre-invitado" name="nombre" placeholder="Ej. María Elena López" required />
+        </div>
+
+        <div class="campo">
+          <label for="asistencia">Confirmación</label>
+          <select id="asistencia" name="asistencia" required>
+            <option value="Sí, asistiré">Sí, asistiré</option>
+            <option value="No podré asistir">No podré asistir</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje-invitado">Mensaje para los novios (opcional)</label>
+          <textarea id="mensaje-invitado" name="mensaje" rows="2" placeholder="Tus buenos deseos..."></textarea>
+        </div>
+
+        <div class="acciones-rsvp">
+          <button type="submit" class="btn-principal">Guardar confirmación</button>
+          <button type="button" class="btn-secundario" id="btn-exportar-csv">Exportar confirmaciones (CSV)</button>
+        </div>
+        <p class="estado-rsvp" id="estado-rsvp"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const sobrePantalla = document.getElementById('sobre-pantalla');
+    const invitacionContenido = document.getElementById('invitacion-contenido');
+    const btnAbrirSobre = document.getElementById('btn-abrir-sobre');
+    const btnVolverSobre = document.getElementById('btn-volver-sobre');
+    const audioBoda = document.getElementById('audio-boda');
+    const btnMusica = document.getElementById('btn-musica');
+    const formRsvp = document.getElementById('form-rsvp');
+    const estadoRsvp = document.getElementById('estado-rsvp');
+    const btnExportarCsv = document.getElementById('btn-exportar-csv');
+
+    function actualizarBotonMusica() {
+      btnMusica.textContent = audioBoda.paused ? 'Reproducir música' : 'Pausar música';
+    }
+
+    async function reproducirCancion() {
+      try {
+        await audioBoda.play();
+      } catch (e) {}
+      actualizarBotonMusica();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      sobrePantalla.classList.remove('oculto');
+      invitacionContenido.classList.remove('visible');
+    });
+
+    btnAbrirSobre.addEventListener('click', () => {
+      sobrePantalla.classList.add('oculto');
+      invitacionContenido.classList.add('visible');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      reproducirCancion();
+    });
+
+    btnVolverSobre.addEventListener('click', () => {
+      invitacionContenido.classList.remove('visible');
+      sobrePantalla.classList.remove('oculto');
+    });
+
+    btnMusica.addEventListener('click', () => {
+      if (audioBoda.paused) {
+        reproducirCancion();
+      } else {
+        audioBoda.pause();
+        actualizarBotonMusica();
+      }
+    });
+
+    const STORAGE_KEY = 'rsvp_boda_reynaldo_ana_2026';
+
+    function obtenerConfirmaciones() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    formRsvp.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre-invitado').value.trim();
+      const asistencia = document.getElementById('asistencia').value;
+      const mensaje = document.getElementById('mensaje-invitado').value.trim();
+
+      if (!nombre) return;
+
+      const lista = obtenerConfirmaciones();
+      lista.push({
+        nombre,
+        asistencia,
+        mensaje,
+        fecha: new Date().toISOString()
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+
+      estadoRsvp.textContent = `¡Gracias, ${nombre}! Tu confirmación ("${asistencia}") quedó registrada.`;
+      formRsvp.reset();
+    });
+
+    btnExportarCsv.addEventListener('click', () => {
+      const lista = obtenerConfirmaciones();
+      if (!lista.length) {
+        estadoRsvp.textContent = 'Aún no hay confirmaciones guardadas para exportar.';
+        return;
+      }
+
+      const escapar = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+      const filas = [
+        ['Nombre', 'Confirmacion', 'Mensaje', 'Fecha'],
+        ...lista.map((item) => [item.nombre, item.asistencia, item.mensaje, item.fecha])
+      ];
+      const csv = filas.map((fila) => fila.map(escapar).join(',')).join('
+');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const enlace = document.createElement('a');
+      enlace.href = url;
+      enlace.download = 'confirmaciones-boda-reynaldo-ana.csv';
+      enlace.click();
+      URL.revokeObjectURL(url);
+      estadoRsvp.textContent = 'Archivo CSV descargado.';
+    });
+  </script>
+</body>
+</html>
